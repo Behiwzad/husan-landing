@@ -1,26 +1,231 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ───────── Husan brand tokens (from the identity guide) ───────── */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-night: var(--night);
+  --color-snow: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --font-sans: var(--font-yekan), Tahoma, sans-serif;
+
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: #ffc3c5;
+  --color-brand-300: #ff989c;
+  --color-brand-400: #ff515f;
+  --color-brand-500: #f50031;
+  --color-brand-600: #d70020;
+  --color-brand-700: #b40018;
+  --color-brand-800: #990015;
+  --color-brand-900: #860014;
+  --color-brand-950: #46080b;
+
+  --color-ink-50: var(--ink-50);
+  --color-ink-100: var(--ink-100);
+  --color-ink-200: var(--ink-200);
+  --color-ink-300: var(--ink-300);
+  --color-ink-400: var(--ink-400);
+  --color-ink-500: var(--ink-500);
+  --color-ink-600: var(--ink-600);
+  --color-ink-700: var(--ink-700);
+  --color-ink-800: var(--ink-800);
+  --color-ink-900: var(--ink-900);
+  --color-ink-950: var(--ink-950);
+
+  --color-ok-500: #00a74c;
+  --color-info-500: #3883ff;
+  --color-warn-500: #ec7a00;
+  --color-err-500: #f20429;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow-float: 0 1px 1px rgb(25 22 22 / 0.04), 0 8px 24px -8px rgb(25 22 22 / 0.12), 0 24px 48px -24px rgb(25 22 22 / 0.18);
+  --shadow-card: 0 1px 0 rgb(25 22 22 / 0.04), 0 12px 32px -16px rgb(25 22 22 / 0.16);
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --night: #191616;
+  --hair: rgb(25 22 22 / 0.08);
+  --dot: rgb(25 22 22 / 0.09);
+  --brand-50: #fef2f2;
+  --brand-100: #ffdfe0;
+  --ink-50: #f8f7f6; --ink-100: #f6f5f4; --ink-200: #ecebea; --ink-300: #d4d0d0; --ink-400: #a7a2a1; --ink-500: #807979;
+  --ink-600: #615a5a; --ink-700: #373231; --ink-800: #292525; --ink-900: #1f1b1b; --ink-950: #191616;
+  --scroll-thumb: #d4d0d0;
+  --scroll-thumb-hover: #f50031;
+}
+
+
+/* ───────── custom scrollbar ───────── */
+html { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 999px;
+  border: 3px solid var(--paper);
+  transition: background 0.2s;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+::-webkit-scrollbar-corner { background: transparent; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+html {
+  scroll-padding-top: 6rem;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  color: var(--color-ink-950);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "ss02";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.85;
+}
+
+/* English pages use Inter; Persian keeps Yekan Bakh (variable).
+   Yekan stays as fallback for any Persian glyphs on English pages. */
+/* Persian & Arabic: Latin letters in Inter, everything else in Yekan Bakh */
+html:is([lang="fa"], [lang="ar"]) body {
+  font-family: var(--font-latin), var(--font-yekan), Tahoma, sans-serif;
+}
+/* Arabic: no Persian-digit substitution (Arabic text uses Arabic-Indic digits itself) */
+html[lang="ar"] body {
+  font-feature-settings: "ss02";
+}
+
+html:is([lang="en"], [lang="tr"]) body {
+  font-family: var(--font-inter), var(--font-inter-ext), var(--font-yekan), system-ui, sans-serif;
+  font-feature-settings: normal;
+  letter-spacing: -0.005em;
+}
+
+/* English headings: a characterful display face; body text stays Inter */
+html:is([lang="en"], [lang="tr"]) :is(h1, h2, h3, .font-display) {
+  font-family: var(--font-display), var(--font-inter), var(--font-inter-ext), var(--font-yekan), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  word-spacing: 0.08em;
+  line-height: 1.05;
+}
+html:is([lang="en"], [lang="tr"]) :is(h3) {
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+
+h1, h2, h3, h4 { text-wrap: balance; line-height: 1.35; }
+p, li { text-wrap: pretty; }
+
+::selection { background: var(--color-brand-100); color: var(--color-brand-900); }
+:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 3px; border-radius: 6px; }
+
+/* hairline helpers */
+.hairline { box-shadow: inset 0 0 0 1px var(--hair); }
+
+/* subtle dotted surface like the references */
+.dots {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* edge fades for marquees / carousels */
+.fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* hand-drawn red underline from the case study */
+.scribble { position: relative; white-space: nowrap; z-index: 0; }
+.scribble::after {
+  content: "";
+  position: absolute;
+  inset-inline: -0.06em;
+  bottom: -0.12em;
+  height: 0.3em;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath d='M2 14C30 5 70 16 118 7M10 20C50 13 90 21 112 16' fill='none' stroke='%23F50031' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* glass */
+.glass {
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+/* lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Duotone icons (Phosphor). The back layer follows the icon colour by default,
+   so pairs are always same-hue (white/white on dark, red/red on brand). */
+.ph-duo {
+  --duo: currentColor;
+  --duo-o: 0.22;
+  flex-shrink: 0;
+}
+.ph-duo [opacity="0.2"] {
+  fill: var(--duo);
+  opacity: var(--duo-o);
+}
+/* opt-in red accent layer for icons on light surfaces */
+.duo-brand .ph-duo {
+  --duo: var(--color-brand-500);
+  --duo-o: 0.3;
+}
+/* ...and never once that surface itself turns red or dark */
+.bg-brand-500 .ph-duo,
+.bg-ink-950 .ph-duo,
+.group:hover [class*="group-hover:bg-brand-500"] .ph-duo {
+  --duo: currentColor;
+  --duo-o: 0.3;
+}
+
+/* ───────── text wrapping ─────────
+   headings: balanced lines; body copy: "pretty" (no orphans / ragged last lines).
+   Latin languages may hyphenate long words; Persian & Arabic never hyphenate. */
+:is(h1, h2, h3, h4, figcaption, blockquote) {
+  text-wrap: balance;
+}
+:is(p, li, dd, label, figcaption) {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+html:is([lang="en"], [lang="tr"]) :is(p, li, dd) {
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+}
+html:is([lang="fa"], [lang="ar"]) :is(p, li, dd) {
+  hyphens: none;
+  word-spacing: 0.02em;
 }

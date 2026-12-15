@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# GitHub Pages build
+/.next-pages/
+
+# local preview config
+/.claude/
+/out/
