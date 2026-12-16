@@ -6,18 +6,22 @@ import { BlurText, Reveal, Stagger } from "@/components/motion/Reveal";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { ContactBand } from "@/components/sections/ContactBand";
 import { getDict, getSite, langOf, num } from "@/i18n";
+import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/services">): Promise<Metadata> {
   const lang = await langOf(params);
-  return { title: getDict(lang).servicesPage.meta, description: getSite(lang).servicesPage.intro.slice(0, 160) };
+  return pageMeta(lang, "/services", { title: getDict(lang).servicesPage.meta, description: getSite(lang).servicesPage.intro, image: "/images/services/services-hero.webp" });
 }
 
 export default async function ServicesPage({ params }: PageProps<"/[lang]/services">) {
   const lang = await langOf(params);
   const t = getDict(lang).servicesPage;
   const { servicesPage } = getSite(lang);
+  const home = getDict(lang).product.home;
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(lang, [[home, "/"], [t.meta, "/services"]])} />
       <PageHero kicker={t.kicker} title={t.title} accent={t.accent} lead={servicesPage.intro}>
         {/* anchor chips */}
         <Reveal delay={0.3} className="mt-10 flex flex-wrap justify-center gap-2">
@@ -36,7 +40,7 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
       </PageHero>
 
       {servicesPage.groups.map((g, gi) => (
-        <section key={g.id} id={g.id} className={gi % 2 === 1 ? "bg-ink-50 py-24" : "py-24"}>
+        <section key={g.id} id={g.id} className={gi % 2 === 1 ? "sec sec--tone bg-ink-50" : "sec"}>
           <Container>
             <div className="grid gap-10 lg:grid-cols-[20rem_1fr]">
               <div className="lg:sticky lg:top-28 lg:self-start">
@@ -71,7 +75,7 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
         </section>
       ))}
 
-      <section id="other" className="pt-24">
+      <section id="other" className="sec">
         <Container>
           <Reveal className="relative overflow-hidden rounded-[2.5rem] bg-brand-500 p-8 text-snow sm:p-12">
             <div aria-hidden className="dots pointer-events-none absolute inset-0 opacity-30 invert" />

@@ -12,7 +12,15 @@ import { FaqList } from "@/components/sections/Faq";
 import { Button, Container, SectionHeading } from "@/components/ui/primitives";
 import { Reveal } from "@/components/motion/Reveal";
 import { getProduct, getProducts } from "@/content/products";
+import type { Metadata } from "next";
 import { dirOf, getDict, getSite, isRtl, langOf, lp, num } from "@/i18n";
+import { faqJsonLd, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  const lang = await langOf(params);
+  return pageMeta(lang, "/", { description: getDict(lang).meta.description });
+}
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const lang = await langOf(params);
@@ -41,13 +49,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
+      <JsonLd data={faqJsonLd(faq)} />
       <Hero lang={lang} lead={home.hero} items={wheelItems} t={t.hero} wheel={t.wheel} />
 
       <ClientsMarquee names={customers.map((c) => c.short)} aria={t.customersAria} trusted={t.trusted} dir={dirOf(lang)} />
 
       <ServicesBento lang={lang} intro={home.servicesIntro} services={home.services} t={t.services} />
 
-      <section className="py-24 sm:py-32">
+      <section className="sec">
         <Container>
           <SectionHeading kicker={t.productsSec.kicker} title={t.productsSec.title} accent={t.productsSec.accent} lead={home.productsLead} />
           <Reveal className="mt-14">
@@ -61,7 +70,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </Container>
       </section>
 
-      <section className="relative overflow-hidden bg-night py-24 text-white sm:py-32">
+      <section className="sec sec--tone relative overflow-hidden bg-night text-white">
         <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-72 w-[50rem] -translate-x-1/2 rounded-full bg-brand-500/15 blur-[120px]" />
         <Container className="relative">
           <SectionHeading dark kicker={t.customers.kicker} title={t.customers.title} accent={t.customers.accent} />
@@ -78,7 +87,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <Team lang={lang} />
 
-      <section className="py-24 sm:py-32">
+      <section className="sec">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <div className="flex flex-col gap-6">
             <SectionHeading align="start" kicker={t.faqSec.kicker} title={t.faqSec.title} />

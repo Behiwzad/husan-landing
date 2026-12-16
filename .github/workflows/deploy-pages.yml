@@ -24,6 +24,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: robots.txt + sitemap.xml
+        run: node scripts/seo-files.mjs
+        env:
+          PAGES_BASE_PATH: /${{ github.event.repository.name }}
       - name: Static export for Pages
         run: npx next build
         env:

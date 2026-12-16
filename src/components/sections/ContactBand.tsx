@@ -18,7 +18,7 @@ export function ContactBand({ lang }: { lang: Lang }) {
     { icon: Mail, label: t.contact.email, value: company.email, href: `mailto:${company.email}` },
   ];
   return (
-    <section className="py-24">
+    <section className="sec">
       <Container>
         <Reveal className="relative overflow-hidden rounded-[2.5rem] bg-ink-50 px-6 py-12 ring-1 ring-[var(--hair)] sm:px-12 sm:py-14">
           {/* quiet dot texture, fading toward the content */}

@@ -6,11 +6,14 @@ import { BlurText, Reveal, Stagger } from "@/components/motion/Reveal";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { getDict, getSite, langOf } from "@/i18n";
+import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact-us">): Promise<Metadata> {
   const lang = await langOf(params);
   const { company } = getSite(lang);
-  return { title: getDict(lang).contact.meta, description: `${company.address} — ${company.email} — ${company.phone}` };
+  const t = getDict(lang);
+  return pageMeta(lang, "/contact-us", { title: t.contact.meta, description: `${t.contact.meta} ${t.brand} — ${company.address} — ${company.email} — ${company.phone}` });
 }
 
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact-us">) {
@@ -29,6 +32,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(lang, [[d.product.home, "/"], [t.meta, "/contact-us"]])} />
       <PageHero kicker={t.kicker} title={t.title} accent={t.accent} lead={contactPage.intro} />
 
       <section className="pb-12">
@@ -60,19 +64,31 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         </Container>
       </section>
 
-      <section className="py-16 sm:py-24">
-        <Container className="grid items-start gap-10 lg:grid-cols-[1fr_1.15fr]">
-          <div className="lg:sticky lg:top-28">
-            <BlurText text={contactPage.formTitle} accent={t.formAccent} className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-black leading-tight" />
-            <Reveal delay={0.1}>
-              <p className="mt-4 leading-8 text-ink-600">{contactPage.formLead}</p>
-            </Reveal>
-            <Reveal delay={0.2} y={40} blur={18} className="mt-8">
-              <SmartImage src="/images/contact/office.webp" alt={t.imgAlt} className="aspect-[4/3] rounded-[2rem]" />
-            </Reveal>
-          </div>
-          <Reveal y={40} blur={16}>
-            <ContactForm email={company.email} t={d.form} lang={lang} />
+      <section className="sec">
+        <Container>
+          {/* one panel: form on the start side, office photo filling the end side */}
+          <Reveal y={40} blur={16} className="grid overflow-hidden rounded-[2rem] bg-paper shadow-[0_0_0_1px_var(--hair),0_30px_60px_-40px_rgb(25_22_22/0.18)] lg:grid-cols-[1.12fr_1fr]">
+            <div className="flex flex-col p-6 sm:p-10">
+              <BlurText text={contactPage.formTitle} accent={t.formAccent} className="text-[clamp(1.75rem,3.2vw,2.4rem)] font-black leading-tight" />
+              <p className="mt-3 max-w-[46ch] leading-8 text-ink-600">{contactPage.formLead}</p>
+              <div className="mt-8 h-px bg-[var(--hair)]" />
+              <div className="mt-8 flex-1">
+                <ContactForm email={company.email} t={d.form} lang={lang} bare />
+              </div>
+            </div>
+            <div className="relative p-3 lg:ps-0">
+              <div className="relative h-full min-h-[18rem] overflow-hidden rounded-[1.5rem]">
+                <div className="absolute inset-0"><SmartImage src="/images/contact/office.webp" alt={t.imgAlt} className="h-full" /></div>
+                <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink-950/70 to-transparent" />
+                <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-end justify-between gap-3 text-white">
+                  <div className="flex items-start gap-2.5">
+                    <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-white/15 backdrop-blur"><MapPin className="size-4" /></span>
+                    <span className="max-w-[30ch] text-sm leading-6 text-white/90">{company.address}</span>
+                  </div>
+                  <a href={company.phoneHref} dir="ltr" className="rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-ink-950 transition-colors hover:bg-brand-500 hover:text-white">{company.phone}</a>
+                </div>
+              </div>
+            </div>
           </Reveal>
         </Container>
       </section>

@@ -1,0 +1,13 @@
+.frame {
+  border-color: var(--ink-200);
+}
+
+@media (min-width: 48rem) {
+  .reveal {
+    mask-image: linear-gradient(to bottom, #000 58%, transparent);
+  }
+
+  .frame {
+    border-color: var(--hair);
+  }
+}

@@ -8,14 +8,13 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SmartImage } from "@/components/ui/SmartImage";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
-const TILT = ["-rotate-6 translate-y-6", "rotate-0 z-10", "rotate-6 translate-y-6"];
 
 type Item = { src: string; alt: string };
 type Labels = { open: string; close: string; prev: string; next: string };
 
 const noop = () => () => {};
 
-/** Fanned certificate cards; clicking one opens a full-size lightbox. */
+/** Certificate thumbnails with a full-size lightbox. */
 export function CertificateGallery({ items, labels, rtl }: { items: Item[]; labels: Labels; rtl: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
   const [dirn, setDirn] = useState(1);
@@ -52,27 +51,37 @@ export function CertificateGallery({ items, labels, rtl }: { items: Item[]; labe
 
   return (
     <>
-      <div className="mt-16 flex items-start justify-center">
-        {items.map((it, i) => (
-          <Reveal key={it.src} delay={i * 0.12} y={60} blur={18} className={`-mx-6 w-[38%] max-w-[19rem] sm:-mx-4 ${TILT[i % TILT.length]}`}>
-            <button
-              type="button"
-              onClick={() => {
-                setDirn(1);
-                setOpen(i);
-              }}
-              aria-label={`${labels.open}: ${it.alt}`}
-              className="group relative block w-full cursor-zoom-in rounded-[1.5rem] bg-paper p-2 shadow-[0_0_0_1px_var(--hair),0_24px_49px_-21px_rgb(25_22_22/0.18)] transition-transform duration-500 hover:-translate-y-3 hover:rotate-0 focus-visible:outline-2 focus-visible:outline-brand-500"
+      {/* fanned "papers on a desk"; hover spreads them, click opens the lightbox */}
+      <div className="cert-fan group/fan relative mx-auto h-[clamp(15rem,40vw,27rem)] w-full max-w-4xl">
+        {items.map((it, i) => {
+          const off = i - (items.length - 1) / 2;
+          return (
+            <Reveal
+              key={it.src}
+              delay={0.15 + Math.abs(off) * 0.12}
+              y={40}
+              blur={16}
+              className="absolute left-1/2 top-1/2 w-[clamp(8.5rem,24vw,15.5rem)] -translate-x-1/2 -translate-y-1/2"
+              style={{ zIndex: 10 - Math.abs(off) * 2 }}
             >
-              <SmartImage src={it.src} alt={it.alt} className="aspect-[3/4] rounded-[1.1rem] bg-ink-100" imgClassName="object-contain" />
-              <span className="pointer-events-none absolute inset-2 flex items-center justify-center rounded-[1.1rem] bg-night/0 opacity-0 transition-all duration-500 group-hover:bg-night/25 group-hover:opacity-100">
-                <span className="flex size-12 items-center justify-center rounded-full bg-paper/90 text-ink-950 backdrop-blur">
-                  <ZoomIn className="size-5" />
+              <button
+                type="button"
+                onClick={() => {
+                  setDirn(1);
+                  setOpen(i);
+                }}
+                aria-label={`${labels.open}: ${it.alt}`}
+                className="cert-paper group relative block w-full cursor-zoom-in rounded-xl bg-paper p-1.5 focus-visible:outline-2 focus-visible:outline-brand-500 sm:rounded-2xl sm:p-2"
+                style={{ "--off": off } as React.CSSProperties}
+              >
+                <SmartImage src={it.src} alt={it.alt} className="aspect-[3/4] rounded-lg bg-white" imgClassName="object-contain" />
+                <span className="pointer-events-none absolute end-2.5 bottom-2.5 flex size-8 items-center justify-center rounded-full bg-ink-950 text-snow opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <ZoomIn className="size-3.5" />
                 </span>
-              </span>
-            </button>
-          </Reveal>
-        ))}
+              </button>
+            </Reveal>
+          );
+        })}
       </div>
 
       {mounted &&

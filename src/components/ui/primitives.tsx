@@ -66,6 +66,7 @@ export function SectionHeading({
   align = "center",
   className,
   dark = false,
+  as = "h2",
 }: {
   kicker?: string;
   title: string;
@@ -74,6 +75,8 @@ export function SectionHeading({
   align?: "center" | "start";
   className?: string;
   dark?: boolean;
+  /** heading level; page heroes use h1 */
+  as?: "h1" | "h2";
 }) {
   return (
     <div className={cn("flex flex-col gap-4", align === "center" ? "items-center text-center" : "items-start", className)}>
@@ -83,6 +86,7 @@ export function SectionHeading({
         </Reveal>
       )}
       <BlurText
+        as={as}
         text={title}
         accent={accent}
         className={cn("max-w-3xl text-[clamp(1.75rem,4vw,3rem)] font-extrabold leading-[1.3] tracking-tight", dark ? "text-white" : "text-ink-950")}
@@ -115,7 +119,7 @@ export function PageHero({
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem] bg-[radial-gradient(60%_60%_at_50%_0%,var(--color-brand-50),transparent_70%)]" />
       <div aria-hidden className="dots pointer-events-none absolute inset-x-0 top-0 -z-10 h-[28rem] [mask-image:radial-gradient(60%_70%_at_50%_0%,#000,transparent)]" />
       <Container>
-        <SectionHeading kicker={kicker} title={title} accent={accent} lead={lead} />
+        <SectionHeading as="h1" kicker={kicker} title={title} accent={accent} lead={lead} />
         {children}
       </Container>
     </section>

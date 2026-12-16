@@ -7,11 +7,14 @@ import { LogoDefs } from "@/components/brand/Logo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { ScrollThumb } from "@/components/layout/ScrollThumb";
 import { getProducts } from "@/content/products";
-import { dirOf, getDict, getSite, isLang, lp, locales, ogLocale } from "@/i18n";
+import { dirOf, getDict, getSite, isLang, lp, locales } from "@/i18n";
+import { orgJsonLd, pageMeta, SITE_URL } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 const yekan = localFont({
-  src: "../../../public/fonts/YekanBakhFaNum-VF.ttf",
+  src: "../../fonts/YekanBakhFaNum-VF.woff2",
   variable: "--font-yekan",
   weight: "100 1000",
   display: "swap",
@@ -19,8 +22,9 @@ const yekan = localFont({
 
 // Turkish letters (ğ ş ı İ …) — Inter latin-ext subset
 const interExt = localFont({
-  src: "../../../public/fonts/InterVariable-latin-ext.woff2",
+  src: "../../fonts/InterVariable-latin-ext.woff2",
   variable: "--font-inter-ext",
+  preload: false, // only Turkish needs it; the browser fetches it when those letters appear
   adjustFontFallback: false, // a generated Arial face would win over later fonts for glyphs it has (ı ş ğ, Persian)
   weight: "100 900",
   display: "swap",
@@ -29,7 +33,7 @@ const interExt = localFont({
 // Latin words inside Persian / Arabic text: Inter, letters only
 // (digits and punctuation stay in Yekan Bakh so Persian numerals and spacing are untouched)
 const interLatin = localFont({
-  src: "../../../public/fonts/InterVariable-latin.woff2",
+  src: "../../fonts/InterVariable-latin.woff2",
   variable: "--font-latin",
   weight: "100 900",
   display: "swap",
@@ -42,9 +46,9 @@ const interLatin = localFont({
 // English headings: Clash Display (Fontshare, free licence), self-hosted
 const display = localFont({
   src: [
-    { path: "../../../public/fonts/ClashDisplay-500.woff2", weight: "500" },
-    { path: "../../../public/fonts/ClashDisplay-600.woff2", weight: "600" },
-    { path: "../../../public/fonts/ClashDisplay-700.woff2", weight: "700" },
+    { path: "../../fonts/ClashDisplay-500.woff2", weight: "500" },
+    { path: "../../fonts/ClashDisplay-600.woff2", weight: "600" },
+    { path: "../../fonts/ClashDisplay-700.woff2", weight: "700" },
   ],
   variable: "--font-display",
   adjustFontFallback: false, // a generated Arial face would win over later fonts for glyphs it has (ı ş ğ, Persian)
@@ -53,7 +57,7 @@ const display = localFont({
 
 // English pages: Inter (variable, self-hosted latin subset)
 const inter = localFont({
-  src: "../../../public/fonts/InterVariable-latin.woff2",
+  src: "../../fonts/InterVariable-latin.woff2",
   variable: "--font-inter",
   adjustFontFallback: false, // a generated Arial face would win over later fonts for glyphs it has (ı ş ğ, Persian)
   weight: "100 900",
@@ -69,12 +73,15 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   if (!isLang(lang)) return {};
   const t = getDict(lang);
   return {
-    metadataBase: new URL("https://husan.ir"),
+    ...pageMeta(lang, "/", { description: t.meta.description }),
+    metadataBase: new URL(SITE_URL),
     title: { default: t.meta.title, template: t.meta.template },
-    description: t.meta.description,
-    alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])) },
-    openGraph: { locale: ogLocale[lang], siteName: t.brand, type: "website", images: [asset("/images/og/og-cover.webp")] },
-    icons: { icon: asset("/icon.svg") },
+    applicationName: t.brand,
+    creator: t.brand,
+    publisher: t.brand,
+    formatDetection: { telephone: false, email: false, address: false },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+    icons: { icon: asset("/icon.svg"), apple: asset("/apple-touch-icon.png") },
   };
 }
 
@@ -93,8 +100,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html lang={lang} dir={dirOf(lang)} className={`${yekan.variable} ${inter.variable} ${interExt.variable} ${interLatin.variable} ${display.variable} antialiased`}>
       <body className="min-h-dvh overflow-x-clip bg-paper text-ink-950">
+        <JsonLd data={orgJsonLd(lang)} />
         <LogoDefs />
         <SmoothScroll />
+        <ScrollThumb />
         <Header
           lang={lang}
           products={navProducts}

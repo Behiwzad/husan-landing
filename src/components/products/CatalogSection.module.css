@@ -1,0 +1,105 @@
+.mockup {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 2rem;
+  background: #e8e1da;
+  user-select: none;
+}
+
+/* Map a 600 × 760 print layout to the photographed cover's four corners
+   (330,228), (921,101), (1121,796), (499,933) in the 1448 × 1086 photo.
+   The perspective distance scales with the mockup, including on mobile. */
+.cover {
+  position: absolute;
+  left: 22.79%;
+  top: 20.994%;
+  width: 41.436%;
+  height: 69.982%;
+  transform-origin: top left;
+  transform: perspective(100cqw) matrix3d(
+    0.989228, -0.212575, -0.010358, 0,
+    0.210979,  0.880119,  0.097586, 0,
+    0, 0, 1, 0,
+    0, 0, 0, 1
+  );
+  mix-blend-mode: multiply;
+  color: #191616;
+  line-height: 1;
+}
+
+.masthead,
+.title,
+.category,
+.cover .art {
+  position: absolute;
+  left: 10%;
+  right: 6%;
+}
+
+.masthead {
+  top: 6.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.09cqw solid #aaa5a3;
+  padding-bottom: 1.15cqw;
+  font-size: 1.4cqw;
+  font-weight: 600;
+}
+
+.masthead span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36cqw;
+  font: 600 2.15cqw/1 var(--font-display), sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.masthead svg {
+  width: 2.55cqw;
+}
+
+.title {
+  top: 17.5%;
+  display: flex;
+  align-items: center;
+  height: 18%;
+  font: 600 7.3cqw/1 var(--font-display), var(--font-yekan), sans-serif;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.title[data-long="true"] {
+  font-size: 4.65cqw;
+}
+
+:global(html[lang="fa"]) .title {
+  font-weight: 900;
+  letter-spacing: normal;
+}
+
+.category {
+  top: 39%;
+  font-size: 1.85cqw;
+  font-weight: 550;
+}
+
+.cover .art {
+  top: 47%;
+  bottom: 5%;
+  border-radius: 0 9cqw;
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  bottom: 5%;
+  left: 10%;
+  width: 5.5cqw;
+  aspect-ratio: 1;
+  background: #f50031;
+  border-radius: 0 100% 0 0;
+}

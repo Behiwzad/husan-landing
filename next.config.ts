@@ -9,6 +9,7 @@ import type { NextConfig } from "next";
  */
 const pagesBase = process.env.PAGES_BASE_PATH;
 const isPages = pagesBase !== undefined;
+const lanDevHost = process.env.HUSAN_LAN_DEV_HOST;
 
 const nextConfig: NextConfig = isPages
   ? {
@@ -20,6 +21,7 @@ const nextConfig: NextConfig = isPages
       env: { NEXT_PUBLIC_BASE_PATH: pagesBase },
     }
   : {
+      allowedDevOrigins: lanDevHost ? [lanDevHost] : undefined,
       cacheComponents: true,
       partialPrefetching: true,
       // routes live under /fa, /en, /ar, /tr (same URLs as husan.ir); Persian is the default

@@ -35,12 +35,12 @@ export function ProductsTabs({ items, label, more, lang }: { items: P[]; label: 
             {i === active && (
               <motion.span layoutId="prod-tab" className="absolute inset-0 -z-10 rounded-2xl bg-ink-950" transition={{ type: "spring", stiffness: 380, damping: 34 }} />
             )}
-            <span className={cn("duo-brand flex size-9 items-center justify-center rounded-xl transition-colors", i === active ? "bg-brand-500 text-snow" : "bg-ink-100")}>
+            <span className={cn("duo-brand flex size-9 shrink-0 items-center justify-center rounded-xl transition-colors", i === active ? "bg-brand-500 text-snow" : "bg-ink-100")}>
               <Icon name={p.icon} className="size-[1.05rem]" />
             </span>
-            <span className="whitespace-nowrap">
+            <span className="min-w-0 whitespace-nowrap lg:whitespace-normal">
               <span className="block text-[0.95rem] font-bold">{p.short}</span>
-              <span className={cn("hidden text-xs lg:block", i === active ? "text-paper/60" : "text-ink-500")}>{p.subtitle}</span>
+              <span className={cn("hidden text-xs leading-snug lg:block", i === active ? "text-paper/60" : "text-ink-500")}>{p.subtitle}</span>
             </span>
           </button>
         ))}

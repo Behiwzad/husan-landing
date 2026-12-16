@@ -10,6 +10,8 @@ import {
   ArrowLeft as PArrowLeft,
   ArrowRight as PArrowRight,
   ArrowUpLeft as PArrowUpLeft,
+  DownloadSimple,
+  FilePdf as PFilePdf,
   Brain,
   CalendarCheck,
   CalendarDots,
@@ -237,6 +239,8 @@ export const CalendarDays = duo(CalendarDots);
 export const Lightbulb = duo(PLightbulb);
 export const Users = duo(UsersThree);
 export const ZoomIn = line(MagnifyingGlassPlus);
+export const Download = line(DownloadSimple);
+export const FilePdf = duo(PFilePdf);
 export const Quote = duo(Quotes);
 export const InstagramIcon = duo(InstagramLogo);
 export const LinkedinIcon = duo(LinkedinLogo);

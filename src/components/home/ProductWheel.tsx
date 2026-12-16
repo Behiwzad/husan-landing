@@ -112,6 +112,10 @@ export function ProductWheel({ lang, items, labels }: { lang: Lang; items: Wheel
           spinTo(Math.round(-projected / (sign * step)));
           setTimeout(() => (dragging.current = false), 0);
         }}
+        style={{
+          maskImage: "linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, #000 calc(100% - 7rem), transparent)",
+          maskComposite: "intersect",
+        }}
         className="relative h-[19rem] cursor-grab touch-pan-y overflow-hidden outline-none active:cursor-grabbing sm:h-[26rem] lg:h-[30rem]"
         dir="ltr"
       >
@@ -136,11 +140,6 @@ export function ProductWheel({ lang, items, labels }: { lang: Lang; items: Wheel
             ))}
           </div>
         </div>
-
-        {/* fade the lower arc into the page */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-paper via-paper/70 to-transparent" />
-        <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-[12%] bg-gradient-to-r from-paper to-transparent" />
-        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-[12%] bg-gradient-to-l from-paper to-transparent" />
       </motion.div>
 
       {/* active product info */}

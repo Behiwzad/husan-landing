@@ -5,12 +5,13 @@ import { useRef } from "react";
 import { BlurText } from "@/components/motion/Reveal";
 import { Button, Chip } from "@/components/ui/primitives";
 import { SmartImage } from "@/components/ui/SmartImage";
+import type { Dict } from "@/i18n";
 import { lp, type Lang } from "@/i18n/path";
 import { ProductWheel, type WheelItem } from "./ProductWheel";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
-type HeroText = { chip: string; title: string; accent: string[]; cta: string; cta2: string };
+type HeroText = Dict["hero"];
 
 export function Hero({ lang, lead, items, t, wheel }: { lang: Lang; lead: string; items: WheelItem[]; t: HeroText; wheel: { view: string; prev: string; next: string; hint: string } }) {
   const ref = useRef<HTMLElement>(null);
@@ -40,7 +41,10 @@ export function Hero({ lang, lead, items, t, wheel }: { lang: Lang; lead: string
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
         >
-          <Chip>{t.chip}</Chip>
+          <Chip>
+            <span aria-hidden className="text-xs whitespace-nowrap sm:hidden">{t.chipMobile}</span>
+            <span className="sr-only sm:not-sr-only">{t.chip}</span>
+          </Chip>
         </motion.div>
 
         <BlurText

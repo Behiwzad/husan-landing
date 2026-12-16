@@ -50,7 +50,7 @@ export const siteTr: Site = {
     about:
       "Şirketimiz bilgi teknolojileri, yapay zekâ ve yazılım mühendisliği alanındaki faaliyetlerine 2020 yılında resmî olarak başladı. Bilgi tabanlı bir şirket olmaktan gurur duyuyoruz. Temel hedeflerimiz; büyük ölçekli yazılım projelerine katılmak, altyapı ve yazılım danışmanlığı, BT hizmetleri satışı, akıllı sistemlerin uygulanması, büyük veri analitiği, veriye dayalı iş modelleri sunmak, mikroservis mimarisi danışmanlığı ve çeşitli danışmanlık ve uygulama hizmetleridir. Bilgi ve uzmanlığımızdan yararlanarak, müşterilerimizin verimliliğini ve işlerini geliştirmelerine yardımcı olacak yenilikçi ve ileri çözümler sunmak için tüm gücümüzle çalışıyoruz.",
     certificates:
-      "Uzman ekiplerimizin çabaları ve şirket ve kurumlarla kurduğumuz başarılı iş birlikleri sayesinde, son birkaç yılda bilgi teknolojileri ve yapay zekâ alanlarında çeşitli ürünler geliştirip hayata geçirmekten mutluluk duyuyoruz. Ürünlerimiz arasında e-öğrenme, sanal sınıflar, uzaktan tıp, enerji yönetimi, kullanıcı profili yönetimi, akıllı izleme, tıbbi robot tasarımı, akıllı dekorasyon tasarımı ve akıllı sayaç okuma yer alıyor. Son olarak birçok kurum ve şirketle akıllı sistem ve yazılım tasarımında iş birliği için önemli anlaşmalara vardık. Yakın gelecekte değerli müşterilerimize daha fazla hizmet sunmayı umuyoruz.",
+      "Bu sertifikalar ve başarılar, ekibimizin iş ortaklarıyla birlikte geliştirdiği yazılım ve yapay zekâ ürünlerine dayanıyor.",
   },
   customers: [
     {

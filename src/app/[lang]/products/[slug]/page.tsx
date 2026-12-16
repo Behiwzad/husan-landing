@@ -8,8 +8,12 @@ import { BlurText, Reveal, Stagger } from "@/components/motion/Reveal";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ContactBand } from "@/components/sections/ContactBand";
+import { CatalogSection } from "@/components/products/CatalogSection";
 import { getProduct, getProducts } from "@/content/products";
 import { getDict, getSite, isLang, isRtl, locales, lp, num } from "@/i18n";
+import styles from "./dashboard.module.css";
+import { breadcrumbJsonLd, pageMeta, productJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export function generateStaticParams() {
   return locales.flatMap((lang) => getProducts(lang).map((p) => ({ lang, slug: p.slug })));
@@ -20,12 +24,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/products/[
   if (!isLang(lang)) return {};
   const p = getProduct(lang, slug);
   if (!p) return {};
-  return { title: p.name, description: p.description.join(" ").slice(0, 170) };
+  return pageMeta(lang, `/products/${p.slug}`, { title: p.name, description: `${p.subtitle} — ${p.description.join(" ")}`, image: `/images/products/${p.slug}/cover.webp` });
 }
 
 const FEATURE_ICONS = ["zap", "chart", "activity", "brain", "data", "layout", "flow", "rocket", "puzzle"];
-// brochures are real company documents — served from the current site storage
-const BROCHURE: Record<string, string> = { satak: "satak", robov: "robov", yadina: "yadina", sap: "sap", decov: "decov", "yadina-portal": "yadinaPortal", robomed: "robomed" };
 const isNumbered = (t: string) => /^[۰-۹0-9]+\.\s/.test(t);
 
 export default async function ProductPage({ params }: PageProps<"/[lang]/products/[slug]">) {
@@ -46,6 +48,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
 
   return (
     <>
+      <JsonLd data={[productJsonLd(lang, p), breadcrumbJsonLd(lang, [[tp.home, "/"], [t.productsPage.meta, "/products"], [p.name, `/products/${p.slug}`]])]} />
       {/* ───── hero ───── */}
       <section className="relative isolate overflow-x-clip pt-32 sm:pt-40">
         <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[60rem] [mask-image:linear-gradient(to_bottom,#000_55%,transparent_98%)]">
@@ -80,10 +83,9 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
           </Reveal>
         </Container>
 
-        {/* the mockup melts into the page instead of ending on a hard edge */}
         <Container className="mt-16">
-          <Reveal delay={0.5} y={80} blur={24} className="[mask-image:linear-gradient(to_bottom,#000_58%,transparent_100%)]">
-            <div className="mx-auto max-w-5xl rounded-[2rem] bg-paper/70 p-2 shadow-[0_0_0_1px_var(--hair),0_36px_84px_-35px_rgb(25_22_22/0.18)] backdrop-blur">
+          <Reveal delay={0.5} y={80} blur={24} className={styles.reveal}>
+            <div className={`mx-auto max-w-5xl rounded-[2rem] border bg-paper/70 p-2 shadow-[0_36px_84px_-35px_rgb(25_22_22/0.18)] backdrop-blur ${styles.frame}`}>
               <div className="flex items-center gap-1.5 px-4 py-2.5" dir="ltr">
                 <span className="size-2.5 rounded-full bg-[#ff5f57]" />
                 <span className="size-2.5 rounded-full bg-[#febc2e]" />
@@ -103,7 +105,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
       ]
         .filter((s) => s.paras.length)
         .map((s, si) => (
-          <section key={s.label} className="py-20 sm:py-24">
+          <section key={s.label} className="sec">
             <Container className="grid gap-8 lg:grid-cols-[18rem_1fr]">
               <div className="lg:sticky lg:top-28 lg:self-start">
                 <span className="text-sm font-bold text-brand-500">{num(si + 1, lang, true)} — {s.label}</span>
@@ -113,7 +115,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
                 {s.paras.some(isNumbered) ? (
                   <>
                     {s.paras.filter((t) => !isNumbered(t)).map((t, i) => (
-                      <Reveal key={i}><p className="text-[1.02rem] leading-9 text-ink-700">{t}</p></Reveal>
+                      <Reveal key={i}><p className="text-[1.02rem] leading-9 text-ink-600">{t}</p></Reveal>
                     ))}
                     <Stagger className="grid gap-2 sm:grid-cols-2" gap={0.05}>
                       {s.paras.filter(isNumbered).map((t) => {
@@ -130,7 +132,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
                 ) : (
                   s.paras.map((t, i) => (
                     <Reveal key={i} delay={i === 0 ? 0 : 0.05}>
-                      <p className={i === 0 ? "text-[1.12rem] leading-9 text-ink-900" : "text-[1.02rem] leading-9 text-ink-600"}>{t}</p>
+                      <p className={`${i === 0 ? "text-[1.12rem]" : "text-[1.02rem]"} leading-9 text-ink-600`}>{t}</p>
                     </Reveal>
                   ))
                 )}
@@ -141,7 +143,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
 
       {/* ───── goals ───── */}
       {(p.goals.lead.length > 0 || p.goals.items.length > 0) && (
-        <section className="bg-ink-50 py-24 sm:py-28">
+        <section className="sec sec--tone bg-ink-50">
           <Container>
             <SectionHeading kicker={tp.goals} title={p.goals.title || tp.goalsOf(p.short)} accent={[p.short]} lead={p.goals.lead.join(" ")} />
             {p.goals.items.length > 0 && (
@@ -165,7 +167,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
       )}
 
       {/* ───── features ───── */}
-      <section id="features" className="relative overflow-hidden bg-night py-24 text-white sm:py-28">
+      <section id="features" className="sec sec--tone relative overflow-hidden bg-night text-white">
         <div aria-hidden className="pointer-events-none absolute top-10 rtl:-right-32 ltr:-left-32 size-[30rem] rounded-full bg-brand-500/20 blur-[120px]" />
         <Container className="relative">
           <SectionHeading dark kicker={tp.featKicker} title={p.features.title} accent={tp.featAccent} lead={p.features.lead.join(" ")} />
@@ -187,29 +189,11 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
         </Container>
       </section>
 
-      {/* ───── brochure ───── */}
-      {BROCHURE[p.slug] && (
-        <section className="py-24 sm:py-28">
-          <Container>
-            <SectionHeading kicker={tp.brochure} title={tp.brochureOf(p.short)} accent={[p.short]} lead={productsPage.brochureLead} />
-            <div className="mt-14 grid gap-4 md:grid-cols-2">
-              {[1, 2].map((n) => (
-                <Reveal key={n} delay={n * 0.1} y={50} blur={18}>
-                  <SmartImage
-                    src={`https://s3.husan.ir/husan-static/${BROCHURE[p.slug]}${n}.webp`}
-                    alt={`${tp.brochure} ${num(n, lang)} — ${p.name}`}
-                    imgClassName="object-contain"
-                    className="aspect-[3/4] rounded-[2rem] bg-ink-100 shadow-[0_0_0_1px_var(--hair),0_24px_56px_-28px_rgb(25_22_22/0.16)]"
-                  />
-                </Reveal>
-              ))}
-            </div>
-          </Container>
-        </section>
-      )}
+      {/* ───── catalog download (same block on every product) ───── */}
+      <CatalogSection product={p} lead={productsPage.brochureLead} t={tp} />
 
       {/* ───── other products ───── */}
-      <section className={BROCHURE[p.slug] ? "pb-4" : "pt-24 pb-4"}>
+      <section className="pb-4">
         <Container>
           <div className="mb-10 flex items-end justify-between gap-4">
             <BlurText text={tp.others} accent={tp.othersAccent} className="text-[clamp(1.6rem,3vw,2.25rem)] font-black" />

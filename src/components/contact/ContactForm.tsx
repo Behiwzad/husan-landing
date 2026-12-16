@@ -40,7 +40,7 @@ const steps = (t: FormText): { title: string; fields: Field[] }[] => [
  * No backend is wired yet: on submit it opens the visitor's mail app
  * addressed to the company inbox. Replace `submit` with an API call later.
  */
-export function ContactForm({ email, t, lang }: { email: string; t: FormText; lang: Lang }) {
+export function ContactForm({ email, t, lang, bare = false }: { email: string; t: FormText; lang: Lang; bare?: boolean }) {
   const STEPS = steps(t);
   const rtl = isRtl(lang);
   const [step, setStep] = useState(0);
@@ -69,7 +69,7 @@ export function ContactForm({ email, t, lang }: { email: string; t: FormText; la
   };
 
   return (
-    <div className="rounded-[2rem] bg-paper p-6 shadow-[0_0_0_1px_var(--hair),0_24px_56px_-35px_rgb(25_22_22/0.16)] sm:p-8">
+    <div className={bare ? "" : "rounded-[2rem] bg-paper p-6 shadow-[0_0_0_1px_var(--hair),0_24px_56px_-35px_rgb(25_22_22/0.16)] sm:p-8"}>
       {/* progress */}
       <div className="mb-8 flex items-center gap-3">
         {STEPS.map((s, i) => (
